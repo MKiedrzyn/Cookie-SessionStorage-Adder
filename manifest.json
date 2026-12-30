@@ -1,12 +1,12 @@
 {
 	"manifest_version": 3,
-	"name": "cookies and sessionStorage adder",
+	"name": "Cookie and Session Storage Adder",
 	"version": "1.2",
-	"description": "Automatyczne dodawanie wybranych ciasteczek i wartości do sessionStorage",
+	"description": "Apply predefined cookies or session storage values to the active tab and reload the page.",
 	"permissions": ["cookies", "activeTab", "scripting"],
 	"host_permissions": ["<all_urls>"],
 	"action": {
 		"default_popup": "popup.html",
-		"default_title": "cookies and sessionStorage adder"
+		"default_title": "Cookie and Session Storage Adder"
 	}
 }
