@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 	const cookiesToAdd = [
 		{
-			// below define the cookies you want to add
+			// Add your test cookies here.
 			name: 'cookieName',
 			value: 'cookieValue',
 		},
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 		await chrome.scripting.executeScript({
 			target: { tabId: tab.id },
 			func: () => {
-				// below define the session storage you want to add
+				// Set the session storage key and value here.
 				sessionStorage.setItem('SessionStorageName', 'SessionStorageValue')
 			},
 		})
