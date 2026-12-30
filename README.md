@@ -1,66 +1,27 @@
-# 🏋️ Cookies and SessionStorage Adder
+# Cookie and Session Storage Adder
 
-Rozszerzenie przeglądarki Chrome umożliwiające szybkie dodawanie zdefiniowanych ciasteczek oraz wpisów do `sessionStorage` na aktywnej karcie. Ułatwia testowanie i debugowanie aplikacji webowych.
+Set up a repeatable test state in Chrome without entering values in DevTools every time. The extension applies predefined values to the active tab and reloads it.
 
 ![Cookie-SessionStorage-Adder](https://github.com/user-attachments/assets/73d2922d-e166-46d4-8726-1024f1776ba1)
 
-## 🔧 Funkcje
+## Configure a test scenario
 
-* Dodaje zdefiniowane ciasteczka (`cookies`) do bieżącej strony.
-* Dodaje wpisy do `sessionStorage` dla bieżącej karty.
-* Automatycznie przeładowuje stronę po każdej akcji.
+Edit [popup.js](popup.js) before loading the extension. For example, to test an onboarding flow, adapt these sample values to the keys your application reads.
 
-## 🖼️ Interfejs
-
-Interfejs użytkownika (`popup.html`) zawiera dwa przyciski:
-
-* `addAllCookies` – dodaje wszystkie zdefiniowane ciasteczka.
-* `addToSessionStorage` – dodaje wpisy do `sessionStorage`.
-
-## 📂 Struktura plików
-
-* `manifest.json` – manifest rozszerzenia zgodny ze specyfikacją Manifest V3.
-* `popup.html` – prosty interfejs użytkownika z dwoma przyciskami.
-* `popup.js` – skrypt JavaScript dodający funkcjonalność przyciskom. Używa:
-
-  * `chrome.cookies.set` do ustawiania ciasteczek,
-  * `chrome.scripting.executeScript` do dodawania danych do `sessionStorage`.
-
-## ✍️ Przykład konfiguracji
-
-```javascript
-const cookiesToAdd = [
-  {
-    name: 'cookieName',
-    value: 'cookieValue',
-  },
-];
+```js
+const cookiesToAdd = [{ name: 'onboarding', value: 'complete' }]
+sessionStorage.setItem('tourSeen', 'true')
 ```
 
-```javascript
-sessionStorage.setItem('SessionStorageName', 'SessionStorageValue');
-```
+Keep the cookie list and the storage call in their respective handlers or scopes. Use test values only. Keep real session tokens out of source control.
 
-Zmodyfikuj powyższe wartości w `popup.js` według własnych potrzeb.
+## Install and use
 
-## 🛠️ Wymagane uprawnienia
+1. Download or clone this repository and open `chrome://extensions`.
+2. Enable **Developer mode**, choose **Load unpacked** and select the folder containing [manifest.json](manifest.json).
+3. Open the test page and click the extension icon. Choose **Add cookies** to apply the cookie list or **Set session storage** to update the current tab’s storage.
+4. After the page reloads, verify the values in the **Application** panel in Chrome DevTools. Reload the extension after changing its configuration.
 
-```json
-"permissions": ["cookies", "activeTab", "scripting"],
-"host_permissions": ["<all_urls>"]
-```
+## How it works
 
-Uprawnienia te są potrzebne do dodawania ciasteczek oraz modyfikowania zawartości aktywnej strony.
-
-## 🚀 Instalacja (tryb deweloperski)
-
-1. Wejdź na `chrome://extensions/`.
-2. Włącz tryb deweloperski (Developer Mode).
-3. Kliknij "Załaduj rozszerzenie bez pakietu" (Load unpacked).
-4. Wskaż folder zawierający pliki `manifest.json`, `popup.html` i `popup.js`.
-
-## 📌 Uwagi
-
-* Rozszerzenie działa tylko na aktywnej karcie przeglądarki.
-* Ciasteczka i dane `sessionStorage` muszą być uprzednio skonfigurowane w kodzie źródłowym (`popup.js`).
-* Rozszerzenie nie zapisuje danych dynamicznie – wartości muszą być ręcznie podane w kodzie.
+[popup.html](popup.html) provides two buttons. The Manifest V3 extension requests `activeTab`, `cookies` and `scripting` permissions and host access to `<all_urls>`. It uses the active tab URL for cookies and runs the storage update in the page context. Both actions are triggered manually.
