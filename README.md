@@ -1,6 +1,6 @@
 # Cookie and Session Storage Adder
 
-Set up a repeatable test state in Chrome without entering values in DevTools every time. The extension applies predefined values to the active tab and reloads it.
+I built this extension because I kept typing the same values into Chrome DevTools during testing. Now I can set cookies or update session storage with a click. The tab reloads automatically.
 
 ![Cookie-SessionStorage-Adder](https://github.com/user-attachments/assets/73d2922d-e166-46d4-8726-1024f1776ba1)
 
@@ -13,7 +13,7 @@ const cookiesToAdd = [{ name: 'onboarding', value: 'complete' }]
 sessionStorage.setItem('tourSeen', 'true')
 ```
 
-Keep the cookie list and the storage call in their respective handlers or scopes. Use test values only. Keep real session tokens out of source control.
+Replace the `cookiesToAdd` list near the top of the file. Put the `sessionStorage.setItem` line inside the existing `func` callback. Use test data only. Never commit real session tokens.
 
 ## Install and use
 
@@ -24,4 +24,4 @@ Keep the cookie list and the storage call in their respective handlers or scopes
 
 ## How it works
 
-[popup.html](popup.html) provides two buttons. The Manifest V3 extension requests `activeTab`, `cookies` and `scripting` permissions and host access to `<all_urls>`. It uses the active tab URL for cookies and runs the storage update in the page context. Both actions are triggered manually.
+[popup.html](popup.html) provides two buttons. The Manifest V3 extension requests `activeTab`, `cookies` and `scripting` permissions and host access to `<all_urls>`. It only makes changes when you click a button. It sets cookies for the current URL and updates session storage in the active tab.
